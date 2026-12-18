@@ -8,6 +8,16 @@ Cliente não oficial do Telegram para TVs. Abre suas conversas, grupos e canais 
 
 O app oficial do Telegram para Android roda em TV, mas em formato de celular e pensado para toque. O TeleTV existe para o caso de uso que sobra: sentar no sofá e assistir ao que foi postado nos grupos. É um visualizador: não envia mensagens.
 
+**Estado atual:** versão 0.6.0 (`versionName` em `app/build.gradle.kts`, `versionCode` 9). Os APKs assinados estão em [Releases](../../releases/latest). O repositório ainda não tem testes automatizados; a CI compila `assembleDebug` a cada push na `main`.
+
+![Como o TeleTV funciona: o controle remoto navega por Conversas, Vídeos e Player; a TDLib conversa com o Telegram e baixa os arquivos; a TdDataSource entrega os bytes ao player enquanto o download corre](docs/how-it-works.svg)
+
+O diagrama está em inglês, como a versão principal do README.
+
+## Para quem é
+
+Para quem acompanha grupos e canais do Telegram que postam vídeos e prefere assistir na TV, com o controle remoto, em vez de no celular. O TeleTV mostra só as conversas da conta com que você entra.
+
 ## O que faz
 
 ### Tela inicial
@@ -46,6 +56,12 @@ O app oficial do Telegram para Android roda em TV, mas em formato de celular e p
 - **Idiomas**: inglês e português, conforme o idioma do aparelho.
 - **Voz**: os campos de busca aceitam o ditado do teclado da TV; em aparelhos com reconhecimento de voz para apps aparece o botão "Falar"; o player responde aos comandos de voz de mídia do sistema.
 
+## Requisitos
+
+- Fire TV ou aparelho Android TV / Google TV com Android 7.1 (API 25) ou mais novo, capaz de rodar apps ARM de 32 bits. O APK traz a TDLib só para `armeabi-v7a`.
+- Uma conta do Telegram.
+- Para compilar: JDK 17 e Android SDK (plataforma 34). O wrapper (`./gradlew`) baixa o Gradle 8.9; o projeto usa Android Gradle Plugin 8.5.2 e Kotlin 1.9.24. As credenciais da API do Telegram são opcionais (veja [Compilar](#compilar)).
+
 ## Instalar
 
 Baixe o APK mais recente em [Releases](../../releases/latest) e instale na TV.
@@ -83,7 +99,7 @@ Os releases são gerados pelo GitHub Actions ao criar uma tag `v*`, usando os se
 
 ## Como é feito
 
-Kotlin com views comuns do Android, sem framework de interface. A [TDLib](https://github.com/tdlib/td) cuida do protocolo do Telegram e dos downloads; o [Media3 ExoPlayer](https://github.com/androidx/media) toca o arquivo enquanto a TDLib ainda o baixa, por meio de uma fonte de dados pequena que pede à TDLib o trecho de bytes de que o player precisa. Histórico, favoritos e ajustes ficam guardados no aparelho.
+Kotlin com views comuns do Android, sem framework de interface. A [TDLib](https://github.com/tdlib/td) cuida do protocolo do Telegram e dos downloads; o [Media3 ExoPlayer](https://github.com/androidx/media) toca o arquivo enquanto a TDLib ainda o baixa, por meio de uma fonte de dados pequena que pede à TDLib o trecho de bytes de que o player precisa. A [ZXing](https://github.com/zxing/zxing) desenha os QR codes de login e de doação. Histórico, favoritos e ajustes ficam guardados no aparelho.
 
 ## Contribuir
 
@@ -110,6 +126,8 @@ No app, o QR code fica em *Configurações → Apoiar o projeto*.
 ## Aviso
 
 Este projeto não é afiliado ao Telegram nem endossado por ele. O uso está sujeito aos [termos da API do Telegram](https://core.telegram.org/api/terms).
+
+O TeleTV não vem com lista de canais e não indica conteúdo. Ele toca só o que chega às conversas da sua própria conta.
 
 ## Licença
 

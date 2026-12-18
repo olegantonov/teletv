@@ -2,11 +2,21 @@
 
 # TeleTV
 
+**Resumo em português.** O TeleTV é um cliente não oficial do Telegram para Fire TV e Android TV. Ele abre as conversas, os grupos e os canais da sua conta e toca os vídeos na TV, tudo pelo controle remoto. Serve a quem quer assistir no sofá aos vídeos que chegam no próprio Telegram; não envia mensagens. Versão 0.6.0, com APK em [Releases](../../releases/latest). A documentação completa em português está em [README.pt-BR.md](README.pt-BR.md).
+
 **English** · [Português](README.pt-BR.md)
 
 An unofficial Telegram client for TVs. It opens your chats, groups and channels and plays their videos on the big screen, all with the remote control. Built for Fire TV and Android TV.
 
 The official Telegram app for Android runs on a TV, but in a phone layout designed for touch. TeleTV covers the use case that is left: sitting on the couch and watching what was posted in your groups. It is a viewer: it does not send messages.
+
+**Status:** version 0.6.0 (`versionName` in `app/build.gradle.kts`, `versionCode` 9). Signed APKs are on [Releases](../../releases/latest). The repository has no automated tests yet; CI builds `assembleDebug` on every push to `main`.
+
+![How TeleTV works: the remote moves through Chats, Videos and the Player; TDLib talks to Telegram and downloads the files; TdDataSource feeds the player while the download runs](docs/how-it-works.svg)
+
+## Who it is for
+
+People who follow Telegram groups and channels that post videos and want to watch them on a TV, with the remote, instead of on a phone. TeleTV shows only the chats of the account you sign in with.
 
 ## What it does
 
@@ -46,6 +56,12 @@ The official Telegram app for Android runs on a TV, but in a phone layout design
 - **Languages**: English and Portuguese, following the device language.
 - **Voice**: search fields accept the TV keyboard's dictation; on devices with speech recognition for apps a "Speak" button appears; the player answers the system's media voice commands.
 
+## Requirements
+
+- A Fire TV or Android TV / Google TV device with Android 7.1 (API 25) or newer that runs 32-bit ARM apps. The APK bundles TDLib for `armeabi-v7a` only.
+- A Telegram account.
+- To build: JDK 17 and the Android SDK (platform 34). The wrapper (`./gradlew`) downloads Gradle 8.9; the project uses Android Gradle Plugin 8.5.2 and Kotlin 1.9.24. Telegram API credentials are optional (see [Build](#build)).
+
 ## Install
 
 Download the latest APK from [Releases](../../releases/latest) and install it on your TV.
@@ -83,7 +99,7 @@ Releases are built by GitHub Actions when a `v*` tag is pushed, using the secret
 
 ## How it is built
 
-Kotlin with plain Android views, no UI framework. [TDLib](https://github.com/tdlib/td) handles the Telegram protocol and file downloads; [Media3 ExoPlayer](https://github.com/androidx/media) plays the file while TDLib is still downloading it, through a small data source that asks TDLib for the byte range the player needs. History, favorites and settings are stored on the device.
+Kotlin with plain Android views, no UI framework. [TDLib](https://github.com/tdlib/td) handles the Telegram protocol and file downloads; [Media3 ExoPlayer](https://github.com/androidx/media) plays the file while TDLib is still downloading it, through a small data source that asks TDLib for the byte range the player needs. [ZXing](https://github.com/zxing/zxing) draws the sign-in and donation QR codes. History, favorites and settings are stored on the device.
 
 ## Contributing
 
@@ -110,6 +126,8 @@ In the app, the QR code is under *Settings → Support the project*.
 ## Disclaimer
 
 This project is not affiliated with or endorsed by Telegram. Use is subject to the [Telegram API terms](https://core.telegram.org/api/terms).
+
+TeleTV ships with no channel list and points to no content. It plays only what reaches the chats of your own account.
 
 ## License
 

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-labelledby="titulo desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="titulo">How TeleTV works</title>
+  <desc id="desc">On the TV, the remote control moves through Chats, Videos and the Player. TDLib talks to the Telegram servers and downloads the files; TdDataSource hands the player the bytes it needs while the download runs. Sign-in works with a QR code, the remote, or a page served to a phone on the same network. The Atualizador checks GitHub releases for a new APK.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1C2022"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="618" rx="16" fill="#F4F5F3" stroke="#9AA19E" stroke-width="2"/>
+
+  <text x="32" y="46" font-size="22" font-weight="700" fill="#1C2022">How TeleTV works</text>
+
+  <!-- A TV -->
+  <rect x="16" y="66" width="928" height="410" rx="12" fill="none" stroke="#4A5052" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="32" y="92" font-size="14" font-weight="700" fill="#3F4547">On the TV (Fire TV, Android TV), all with the remote</text>
+
+  <g font-size="13" fill="#3F4547">
+    <rect x="32" y="110" width="200" height="84" rx="8" fill="#FFFFFF" stroke="#4A5052" stroke-width="1.5"/>
+    <text x="48" y="135" font-size="15" font-weight="700" fill="#1C2022">Remote control</text>
+    <text x="48" y="156">D-pad, OK, Back, Menu</text>
+    <text x="48" y="175">dictation in search</text>
+
+    <rect x="264" y="110" width="200" height="84" rx="8" fill="#FFFFFF" stroke="#4A5052" stroke-width="1.5"/>
+    <text x="280" y="135" font-size="15" font-weight="700" fill="#1C2022">Chats</text>
+    <text x="280" y="156">All, Favorites, folders,</text>
+    <text x="280" y="175">Archived, search</text>
+
+    <rect x="496" y="110" width="200" height="84" rx="8" fill="#FFFFFF" stroke="#4A5052" stroke-width="1.5"/>
+    <text x="512" y="135" font-size="15" font-weight="700" fill="#1C2022">Videos</text>
+    <text x="512" y="156">grid, filters, sorting</text>
+    <text x="512" y="175">videos or video files</text>
+
+    <rect x="728" y="110" width="200" height="84" rx="8" fill="#FFFFFF" stroke="#1C2022" stroke-width="2.5"/>
+    <text x="744" y="135" font-size="15" font-weight="700" fill="#1C2022">Player</text>
+    <text x="744" y="156">Media3 ExoPlayer</text>
+    <text x="744" y="175">plays while downloading</text>
+
+    <rect x="32" y="250" width="200" height="84" rx="8" fill="#FFFFFF" stroke="#4A5052" stroke-width="1.5"/>
+    <text x="48" y="275" font-size="15" font-weight="700" fill="#1C2022">Sign-in</text>
+    <text x="48" y="296">QR code, remote keys</text>
+    <text x="48" y="315">or a phone page</text>
+
+    <rect x="264" y="250" width="432" height="84" rx="8" fill="#FFFFFF" stroke="#4A5052" stroke-width="1.5"/>
+    <text x="280" y="275" font-size="15" font-weight="700" fill="#1C2022">TDLib (libtdjni.so, armeabi-v7a)</text>
+    <text x="280" y="296">Telegram protocol, chats, messages</text>
+    <text x="280" y="315">and file downloads</text>
+
+    <rect x="728" y="250" width="200" height="84" rx="8" fill="#FFFFFF" stroke="#4A5052" stroke-width="1.5"/>
+    <text x="744" y="275" font-size="15" font-weight="700" fill="#1C2022">TdDataSource</text>
+    <text x="744" y="296">asks TDLib for the</text>
+    <text x="744" y="315">bytes the player needs</text>
+
+    <text x="500" y="378">Session, downloads, history</text>
+    <text x="500" y="397">and favorites stay in the</text>
+    <text x="500" y="416">app's internal storage.</text>
+    <text x="500" y="435">Download cap: 0.5 to 8 GB.</text>
+
+    <rect x="728" y="372" width="200" height="72" rx="8" fill="#FFFFFF" stroke="#4A5052" stroke-width="1.5"/>
+    <text x="744" y="397" font-size="15" font-weight="700" fill="#1C2022">Atualizador</text>
+    <text x="744" y="418">installs a new APK in place</text>
+
+    <!-- Fora da TV -->
+    <rect x="32" y="508" width="200" height="84" rx="8" fill="#FFFFFF" stroke="#4A5052" stroke-width="1.5"/>
+    <text x="48" y="533" font-size="15" font-weight="700" fill="#1C2022">Phone, same network</text>
+    <text x="48" y="554">local HTTP page with</text>
+    <text x="48" y="573">a random code in the URL</text>
+
+    <rect x="264" y="508" width="432" height="84" rx="8" fill="#FFFFFF" stroke="#4A5052" stroke-width="1.5"/>
+    <text x="280" y="533" font-size="15" font-weight="700" fill="#1C2022">Telegram servers</text>
+    <text x="280" y="554">the chats, groups and channels</text>
+    <text x="280" y="573">of the account you sign in with</text>
+
+    <rect x="728" y="508" width="200" height="84" rx="8" fill="#FFFFFF" stroke="#4A5052" stroke-width="1.5"/>
+    <text x="744" y="533" font-size="15" font-weight="700" fill="#1C2022">GitHub API</text>
+    <text x="744" y="554">latest release of</text>
+    <text x="744" y="573">this repository</text>
+  </g>
+
+  <g fill="none" stroke="#1C2022" stroke-width="1.75">
+    <path d="M232 152 H262" marker-end="url(#seta)"/>
+    <path d="M464 152 H494" marker-end="url(#seta)"/>
+    <path d="M696 152 H726" marker-end="url(#seta)"/>
+    <path d="M364 196 V248" marker-start="url(#seta)" marker-end="url(#seta)"/>
+    <path d="M596 196 V248" marker-start="url(#seta)" marker-end="url(#seta)"/>
+    <path d="M232 292 H262" marker-end="url(#seta)"/>
+    <path d="M696 292 H726" marker-end="url(#seta)"/>
+    <path d="M828 250 V196" marker-end="url(#seta)"/>
+    <path d="M132 508 V336" marker-end="url(#seta)"/>
+    <path d="M480 336 V506" marker-start="url(#seta)" marker-end="url(#seta)"/>
+    <path d="M828 508 V446" marker-end="url(#seta)"/>
+  </g>
+</svg>
